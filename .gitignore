@@ -1,0 +1,22 @@
+# Thư viện, bản build
+node_modules/
+dist/
+release/
+out/
+*.log
+
+# Bí mật
+.env
+.env.*
+*.pem
+*.pfx
+*.p12
+*.jks
+*.keystore
+mapbox.token
+
+# Video mẫu
+samples/
+
+# Bản vẽ thử giao diện
+mockup.html

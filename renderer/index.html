@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' vp: data:; media-src vp:; connect-src vp:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+<title>VideoPeek</title>
+<link rel="stylesheet" href="../node_modules/@fontsource/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/be-vietnam-pro/500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/be-vietnam-pro/700.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-unlink" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 13h6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.5" height="16" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4.5" height="16" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 3.5v5h5"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5.5v13a.8.8 0 0 1-1.2.7L8 12.7a.8.8 0 0 1 0-1.4l9.8-6.5a.8.8 0 0 1 1.2.7z" fill="currentColor" stroke="none"/><path d="M5.5 5v14" stroke-width="2.4"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5.5v13a.8.8 0 0 0 1.2.7l9.8-6.5a.8.8 0 0 0 0-1.4L6.2 4.8A.8.8 0 0 0 5 5.5z" fill="currentColor" stroke="none"/><path d="M18.5 5v14" stroke-width="2.4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 3.5v5h5"/><text x="12.5" y="15.4" font-size="7.4" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700" font-family="Segoe UI, sans-serif">10</text></symbol>
+    <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 3.5v5h-5"/><text x="11.5" y="15.4" font-size="7.4" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700" font-family="Segoe UI, sans-serif">10</text></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-vol1" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5h3l1.8-2.5h6.4L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3.3"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3"/><path d="M4 11.5V10a4 4 0 0 1 4-4h12"/><path d="M7 21l-3-3 3-3"/><path d="M20 12.5V14a4 4 0 0 1-4 4H4"/></symbol>
+    <symbol id="i-pip" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11.5" width="6.5" height="5" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-copyto" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 13h6M13 10l3 3-3 3"/></symbol>
+    <symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 8h12l-3-3M20 16H8l3 3"/></symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="14" y="5" width="7" height="14" rx="1.5"/><path d="M10 12h4"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 14H11l-1 7.5L19.5 10H13z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 7.5 12 3 3 7.5l9 4.5z"/><path d="M3 7.5v9l9 4.5 9-4.5v-9M12 12v9"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M6 5h12M8.5 2.5h7"/><path d="m10.5 11.5 4 2.5-4 2.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-drag" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.3" fill="currentColor"/><circle cx="15" cy="6" r="1.3" fill="currentColor"/><circle cx="9" cy="12" r="1.3" fill="currentColor"/><circle cx="15" cy="12" r="1.3" fill="currentColor"/><circle cx="9" cy="18" r="1.3" fill="currentColor"/><circle cx="15" cy="18" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-drive" viewBox="0 0 24 24"><path d="M8.2 3h7.6l6.2 10.7-3.8 6.6H5.8L2 13.7z" stroke-width="1.8"/><path d="M8.2 3 14.4 13.7H22M15.8 3 9.6 13.7 5.8 20.3M2 13.7h12.4l3.8 6.6" stroke-width="1.4" opacity=".7"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <button class="icon-btn" id="sideBtn" title="Ẩn cột thư mục (Ctrl+B)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16"/><path class="side-fill" d="M4.5 6.5h3.5M4.5 9.5h3.5M4.5 12.5h3.5"/></svg></button>
+  <div class="brand">
+    <div class="logo"><svg class="i"><use href="#i-play"/></svg></div>
+    VideoPeek
+  </div>
+  <button class="btn primary" id="openBtn" title="Thêm thư mục (Ctrl+O)">
+    <svg class="i"><use href="#i-folder"/></svg>
+    Thêm thư mục
+  </button>
+  <nav class="path" id="path"></nav>
+  <label class="search">
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" placeholder="Lọc theo tên file…" spellcheck="false">
+  </label>
+  <div class="seg">
+    <button id="vGrid" title="Lưới"><svg class="i"><use href="#i-grid"/></svg></button>
+    <button id="vList" title="Danh sách"><svg class="i"><use href="#i-list"/></svg></button>
+  </div>
+  <button class="icon-btn" id="themeBtn"></button>
+</header>
+
+<main class="main" id="main">
+  <aside class="sources" id="sources"></aside>
+  <div class="side-scrim" id="sideScrim"></div>
+
+  <section class="browser">
+    <div class="browser-head">
+      <div class="chips" id="chips"></div>
+      <div class="tools">
+        <select class="sort" id="sort" title="Sắp xếp">
+          <option value="name">Tên A → Z</option>
+          <option value="date">Mới nhất</option>
+          <option value="size">Nặng nhất</option>
+          <option value="dur">Dài nhất</option>
+        </select>
+        <label class="size" title="Cỡ ảnh thu nhỏ">
+          <svg class="i" style="width:14px;height:14px"><use href="#i-grid"/></svg>
+          <input type="range" id="size" min="150" max="320" value="200">
+        </label>
+      </div>
+    </div>
+    <div class="album-bar" id="albumBar" hidden>
+      <div class="ab-txt"><b id="abName"></b><span id="abSub"></span></div>
+      <button class="btn primary small" id="abPlay" title="Phát toàn màn hình, lặp liên tục (Esc để thoát)"><svg class="i"><use href="#i-play"/></svg>Phát album</button>
+      <button class="btn small" id="abAdd" title="Chọn video từ các thư mục đã mở"><svg class="i"><use href="#i-plus"/></svg>Thêm video</button>
+      <button class="icon-btn" id="abRename" title="Đổi tên album"><svg class="i"><use href="#i-pencil"/></svg></button>
+      <button class="icon-btn danger" id="abDelete" title="Xoá album (video vẫn giữ nguyên)"><svg class="i"><use href="#i-trash"/></svg></button>
+    </div>
+    <div class="pickbar" id="pickbar" hidden>
+      <div class="pick-top">
+        <button class="pick-x" data-act="none" title="Bỏ chọn (Esc)"><svg class="i"><use href="#i-x"/></svg></button>
+        <b id="pickN"></b><span id="pickSize"></span>
+        <button class="link" data-act="all" id="pickAll" title="Chọn tất cả video đang hiện (Ctrl+A)">Chọn tất cả</button>
+      </div>
+      <div class="pick-acts">
+        <button class="btn small" data-act="copy" title="Dán vào thư mục, Zalo… (Ctrl+C)"><svg class="i"><use href="#i-copy"/></svg>Sao chép</button>
+        <button class="btn small" data-act="copyto" title="Sao chép file gốc sang một thư mục khác"><svg class="i"><use href="#i-copyto"/></svg>Chép tới…</button>
+        <button class="btn small" data-act="convert" data-pro title="Đổi sang MP4 và giảm dung lượng"><svg class="i"><use href="#i-convert"/></svg>Chuyển đổi</button>
+        <button class="btn small" data-act="merge" data-pro title="Ghép các video đã chọn thành một video"><svg class="i"><use href="#i-merge"/></svg>Ghép video</button>
+        <button class="btn small" data-act="album" title="Thêm các video đã chọn vào album"><svg class="i"><use href="#i-stack"/></svg>Thêm vào album</button>
+        <button class="btn small" data-act="unalbum" title="Bỏ khỏi album này, video vẫn giữ nguyên (Del)"><svg class="i"><use href="#i-x"/></svg>Bỏ khỏi album</button>
+        <button class="btn small danger" data-act="trash" title="Đưa vào Thùng rác (Del)"><svg class="i"><use href="#i-trash"/></svg>Xoá</button>
+      </div>
+    </div>
+    <div class="grid" id="grid" tabindex="0"></div>
+  </section>
+
+  <div class="splitter" id="splitter"></div>
+
+  <section class="viewer" id="viewer">
+    <div class="stage empty" id="stage" tabindex="-1">
+      <video id="video" playsinline preload="auto"></video>
+      <div class="sub-line" id="subLine"></div>
+      <div class="stage-msg show" id="stageMsg"></div>
+      <div class="spinner" id="spin"></div>
+
+      <div class="ov-top">
+        <div class="ov-title"><h1 id="ovName"></h1><p id="ovSub"></p></div>
+        <span class="pill" id="ovPill"></span>
+      </div>
+      <button class="nav prev" id="prev" title="Video trước (↑)"><svg class="i"><use href="#i-prev"/></svg></button>
+      <button class="nav next" id="next" title="Video sau (↓)"><svg class="i"><use href="#i-next"/></svg></button>
+      <button class="bigplay" id="bigplay" title="Phát (Space)"><svg class="i"><use href="#i-play"/></svg></button>
+      <div class="flash" id="flash"></div>
+      <div class="alb-tag" id="albTag"></div>
+
+      <div class="ctrls" id="ctrls">
+        <div class="tl" id="tl">
+          <div class="track"><i class="buf" id="tlBuf"></i><i class="hoverline" id="tlHover"></i><i class="played" id="tlPlayed"></i></div>
+          <i class="knob" id="tlKnob"></i>
+          <div class="pv" id="pv"><div class="pv-img" id="pvImg"></div><span id="pvTime"></span></div>
+        </div>
+        <div class="crow">
+          <button class="cb big" id="playBtn" title="Phát (Space)"><svg class="i"><use href="#i-play"/></svg></button>
+          <button class="cb c-skip" id="back10" title="Lùi 10 giây (J)"><svg class="i"><use href="#i-back"/></svg></button>
+          <button class="cb c-skip" id="fwd10" title="Tới 10 giây (L)"><svg class="i"><use href="#i-fwd"/></svg></button>
+          <div class="vol">
+            <button class="cb" id="muteBtn" title="Tắt tiếng (M)"><svg class="i"><use href="#i-vol"/></svg></button>
+            <input type="range" id="volume" min="0" max="100" value="80">
+          </div>
+          <div class="time"><b id="tCur">0:00</b> <span class="tot">/ <span id="tDur">0:00</span></span></div>
+          <span class="grow"></span>
+          <span class="spd" id="spdTag" hidden></span>
+          <button class="cb c-opt" id="loopBtn" title="Lặp lại"><svg class="i"><use href="#i-loop"/></svg></button>
+          <button class="cb c-opt" id="snapBtn" title="Chụp khung hình (S)"><svg class="i"><use href="#i-camera"/></svg></button>
+          <button class="cb" id="tuneBtn" title="Tốc độ, âm thanh, phụ đề"><svg class="i"><use href="#i-tune"/></svg></button>
+          <button class="cb c-opt" id="pipBtn" title="Cửa sổ nổi"><svg class="i"><use href="#i-pip"/></svg></button>
+          <button class="cb" id="infoBtn" title="Thông tin (I)"><svg class="i"><use href="#i-info"/></svg></button>
+          <button class="cb" id="fsBtn" title="Toàn màn hình (F)"><svg class="i"><use href="#i-full"/></svg></button>
+        </div>
+      </div>
+      <div class="menu" id="menu"></div>
+    </div>
+
+    <aside class="info" id="info"></aside>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<dialog class="dlg" id="modal">
+  <div class="dlg-body">
+    <div class="dlg-head">
+      <div class="dlg-ico" id="mIco"></div>
+      <div><h2 id="mTitle"></h2><p class="dlg-msg" id="mMsg"></p></div>
+    </div>
+    <div id="mExtra"></div>
+    <div class="dlg-acts"><button class="btn" id="mNo">Huỷ</button><button class="btn primary" id="mOk">Đồng ý</button></div>
+  </div>
+</dialog>
+
+<dialog class="dlg wide" id="conv">
+  <div class="dlg-body">
+    <div class="dlg-head">
+      <div class="dlg-ico"><svg class="i"><use href="#i-convert"/></svg></div>
+      <div><h2 id="convTitle"></h2><p class="dlg-msg" id="convSub"></p></div>
+    </div>
+    <div class="field">
+      <div class="lbl">Định dạng</div>
+      <div class="opts" data-name="codec"><button data-v="h264">MP4 H.264</button><button data-v="hevc">MP4 H.265</button><button data-v="copy">Chỉ đổi sang MP4</button></div>
+      <div class="hint" id="convFmtHint"></div>
+    </div>
+    <div class="field" id="convQField">
+      <div class="lbl">Chất lượng</div>
+      <div class="opts" data-name="quality"><button data-v="high">Cao nhất</button><button data-v="balanced">Cân bằng</button><button data-v="small">Nhỏ gọn</button></div>
+    </div>
+    <div class="field" id="convSizeField">
+      <div class="lbl">Thu nhỏ</div>
+      <select id="convSize"></select>
+    </div>
+    <div class="field" id="convHwField">
+      <label class="check-row"><input type="checkbox" id="convHw"> <span id="convHwText">Dùng card đồ hoạ</span></label>
+    </div>
+    <div class="field">
+      <div class="lbl">Lưu vào</div>
+      <div class="opts" data-name="dest"><button data-v="same">Cùng thư mục video gốc</button><button data-v="pick">Chọn thư mục khác…</button></div>
+    </div>
+    <div class="progress" id="convProg" hidden>
+      <div class="bar"><i id="convBar"></i></div>
+      <div class="ptext" id="convProgText"></div>
+    </div>
+    <div class="dlg-acts">
+      <button class="btn" id="convOpen" hidden>Mở thư mục</button>
+      <span class="grow"></span>
+      <button class="btn" id="convCancel">Huỷ</button>
+      <button class="btn primary" id="convGo">Bắt đầu</button>
+    </div>
+  </div>
+</dialog>
+<dialog class="dlg wide" id="mergeDlg">
+  <div class="dlg-body">
+    <div class="dlg-head">
+      <div class="dlg-ico"><svg class="i"><use href="#i-merge"/></svg></div>
+      <div><h2 id="mgTitle"></h2><p class="dlg-msg" id="mgSub"></p></div>
+    </div>
+    <div class="field">
+      <div class="lbl">Thứ tự ghép</div>
+      <ol class="mg-list" id="mgList"></ol>
+      <div class="hint">Kéo thả hoặc bấm mũi tên để đổi vị trí. Video khác khung hình sẽ theo khung của video đầu.</div>
+    </div>
+    <div class="field">
+      <div class="lbl">Tên video</div>
+      <input class="text-in" id="mgName" maxlength="150" spellcheck="false" autocomplete="off">
+    </div>
+    <div class="field">
+      <div class="lbl">Lưu vào</div>
+      <div class="mg-dir"><span id="mgDir"></span><button class="btn small" id="mgPick">Chọn thư mục…</button></div>
+    </div>
+    <div class="progress" id="mgProg" hidden>
+      <div class="bar"><i id="mgBar"></i></div>
+      <div class="ptext" id="mgProgText"></div>
+    </div>
+    <div class="dlg-acts">
+      <button class="btn" id="mgOpen" hidden>Mở thư mục</button>
+      <span class="grow"></span>
+      <button class="btn" id="mgCancel">Huỷ</button>
+      <button class="btn primary" id="mgGo">Thực hiện</button>
+    </div>
+  </div>
+</dialog>
+<dialog class="dlg" id="askDlg">
+  <form class="dlg-body" method="dialog" id="askForm">
+    <div class="dlg-head">
+      <div class="dlg-ico"><svg class="i"><use href="#i-stack"/></svg></div>
+      <div style="flex:1;min-width:0"><h2 id="askTitle"></h2>
+        <input class="text-in" id="askInput" maxlength="80" spellcheck="false" autocomplete="off"></div>
+    </div>
+    <div class="dlg-acts"><button class="btn" type="button" id="askNo">Huỷ</button><button class="btn primary" id="askOk">Lưu</button></div>
+  </form>
+</dialog>
+
+<dialog class="dlg pick-dlg" id="albPick">
+  <div class="dlg-body">
+    <div class="dlg-head">
+      <div class="dlg-ico"><svg class="i"><use href="#i-stack"/></svg></div>
+      <div style="flex:1;min-width:0"><h2 id="apTitle"></h2><p class="dlg-msg">Video trong các thư mục đã mở. Bấm để chọn, giữ Shift để chọn một dải.</p></div>
+    </div>
+    <label class="search ap-q"><svg class="i"><use href="#i-search"/></svg><input id="apQ" placeholder="Lọc theo tên file…" spellcheck="false"></label>
+    <div class="ap-grid" id="apGrid"></div>
+    <div class="dlg-acts">
+      <button class="link" type="button" id="apAll">Chọn tất cả đang hiện</button>
+      <span class="grow"></span>
+      <button class="btn" id="apNo">Huỷ</button>
+      <button class="btn primary" id="apOk">Thêm vào album</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="alb-menu" id="albMenu"></div>
+<div class="dropzone" id="dropzone"><div>Thả thư mục hoặc video vào đây<small>Có thể thả nhiều thư mục cùng lúc, kể cả thư mục trong ổ Google Drive</small></div></div>
+
+<footer class="status">
+  <span><span class="dot"></span><b id="stTotal">0 video</b></span>
+  <span id="stBreak"></span>
+  <span>Bộ nhớ đệm: <b id="stCache">…</b> <button class="link" id="clearCache">Xoá</button></span>
+  <span class="right"><span id="stEngine"></span><span><kbd>Space</kbd> phát</span><span><kbd>←</kbd> <kbd>→</kbd> tua 5 giây</span><span><kbd>↑</kbd> <kbd>↓</kbd> đổi video</span><span><kbd>Del</kbd> xoá</span></span>
+</footer>
+
+
+<script src="app.js"></script>
+</body>
+</html>
